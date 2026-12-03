@@ -139,13 +139,16 @@ function drawParticles(ctx, game) {
 
 function drawHowTo(ctx, onTitle = false) {
   ctx.fillStyle = 'rgba(5,9,14,.86)'; ctx.fillRect(0, 0, FIELD.width, FIELD.height);
+  // Zoom the panel so it fills the frame: the old 1036x610 panel left wide dark
+  // margins. A uniform scale keeps every letter undistorted.
+  ctx.save(); ctx.translate(FIELD.width / 2, FIELD.height / 2); ctx.scale(1.12, 1.12); ctx.translate(-FIELD.width / 2, -FIELD.height / 2);
   rounded(ctx, 122, 55, 1036, 610, 18, '#142330', COLORS.steel);
   text(ctx, 'HOW TO PLAY', 640, 96, 32, COLORS.emberBright, 'center', '700', 'Arial, sans-serif');
   text(ctx, 'THE TWIST: your path is your word — and the tray never stops falling.', 640, 130, 15, COLORS.pale, 'center', '400', 'Georgia, serif');
   const left = 170; const right = 680;
   label(ctx, '1 / BUILD A PATH', left, 177, COLORS.cyan); text(ctx, 'Click adjacent tiles (8 directions).', left, 205, 17); text(ctx, 'No tile twice. Watch the glowing line.', left, 230, 17, COLORS.muted);
   label(ctx, '2 / STRIKE THE ANVIL', left, 278, COLORS.emberBright); text(ctx, 'Spell 3+ letters, then press FORGE.', left, 306, 17); text(ctx, 'Valid words vanish with a hammer flash.', left, 331, 17, COLORS.muted);
-  label(ctx, '3 / CHASE THE CHAIN', left, 379, COLORS.gold); text(ctx, 'Consecutive forges climb ×1 → ×4.', left, 407, 17); text(ctx, 'A miss or timeout resets the combo.', left, 432, 17, COLORS.muted);
+  label(ctx, '3 / CHASE THE CHAIN', left, 379, COLORS.gold); text(ctx, 'Consecutive forges climb ×1 → ×4 in half steps.', left, 407, 17); text(ctx, 'A miss or timeout resets the combo.', left, 432, 17, COLORS.muted);
   label(ctx, 'THE FORGE TRIALS', right, 177, COLORS.gold); text(ctx, 'Forge the 3 marked words each round', right, 205, 17); text(ctx, 'for +100 bonus. Nine trials per game.', right, 230, 17, COLORS.muted);
   label(ctx, 'GOLD ★ POWER TILES', right, 278, COLORS.gold); text(ctx, 'Only the gold star tile is special:', right, 306, 17); text(ctx, 'its letter value counts double.', right, 331, 17, COLORS.muted);
   label(ctx, 'THE RUN', right, 379, COLORS.cyan); text(ctx, '3 rounds. Meet each quota before', right, 407, 17); text(ctx, 'the clock or a full tray ends the run.', right, 432, 17, COLORS.muted);
@@ -154,6 +157,7 @@ function drawHowTo(ctx, onTitle = false) {
   text(ctx, 'KEYBOARD', 190, 580, 14, COLORS.emberBright, 'left', '700', 'Arial, sans-serif'); text(ctx, 'arrows move cursor • Space selects • Enter forges • Esc clears', 295, 580, 15, COLORS.pale, 'left', '400', 'Arial, sans-serif');
   text(ctx, 'H', 925, 551, 14, COLORS.emberBright, 'left', '700', 'Arial, sans-serif'); text(ctx, 'toggle this panel', 947, 551, 15, COLORS.pale, 'left', '400', 'Arial, sans-serif');
   text(ctx, onTitle ? 'H / click HOW TO PLAY to close' : 'H / click HOW TO PLAY to close', 640, 637, 13, COLORS.muted, 'center', '400', 'Arial, sans-serif');
+  ctx.restore();
 }
 
 function drawTitle(ctx, game) {

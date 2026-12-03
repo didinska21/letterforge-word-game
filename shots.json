@@ -1,6 +1,1 @@
-[
-  { "name": "1-forge.jpg", "query": "?shot=cover&seed=7" },
-  { "name": "2-howto.jpg", "query": "?shot=howto&seed=7" },
-  { "name": "3-play.jpg", "query": "?shot=play&seed=11" },
-  { "name": "4-results.jpg", "query": "?shot=results&seed=3" }
-]
+[{"name":"1-forge.jpg","query":"?shot=cover&seed=11"},{"name":"2-howto.jpg","query":"?shot=howto&seed=7"},{"name":"3-play.jpg","query":"?shot=play&seed=7"},{"name":"4-results.jpg","query":"?shot=results&seed=3"}]
