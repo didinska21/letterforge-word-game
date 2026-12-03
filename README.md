@@ -53,7 +53,7 @@ The how-to panel is part of the game itself. Press **H** or choose **HOW TO PLAY
 
 ## Screenshots
 
-The four scenes are deterministic real renders of the game. `1-forge.jpg` uses seed 7 after a pilot-driven mid-run and leaves a seven-letter HAMSTER path selected with the combo at ×2 and the hammer flash armed. `2-howto.jpg` opens the game's own how-to panel. `3-play.jpg` uses seed 11 after the real pilot has forged three words and checked an ANVIL trial. `4-results.jpg` uses seed 3 and plays until the first round quota is honestly met, showing the round results screen.
+The four scenes are deterministic real renders of the game. `1-forge.jpg` is a practice-mode run (seed 11) with a full tray, a seven-letter EARLIER path selected, the combo at ×3, a STEEL trial completed for +100, and the hammer flash armed. `2-howto.jpg` opens the game's own how-to panel over a live run in progress. `3-play.jpg` is round 2 (seed 7): round 1 was honestly played to its quota, then round 2 fills completely and leaves a five-letter THIRD path selected. `4-results.jpg` uses seed 3 and plays until the first round quota is honestly met, showing the round results screen.
 
 ## Competition
 
