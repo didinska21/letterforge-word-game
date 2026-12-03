@@ -12,10 +12,11 @@ export function stageShot(game, name, seed = 1) {
   game.start('normal');
   if (name === 'cover') {
     playPilot(game, 10);
-    for (let index = 0; index < 18 * 30; index += 1) game.update(1 / 30);
+    for (let index = 0; index < 32 * 30; index += 1) game.update(1 / 30);
     if (game.screen !== 'play') {
       game.start('normal');
       playPilot(game, 20);
+      for (let index = 0; index < 18 * 30 && game.screen === 'play'; index += 1) game.update(1 / 30);
     }
     const path = findBestPath(game.tray, 7);
     if (path) game.setPath(path);
@@ -27,8 +28,13 @@ export function stageShot(game, name, seed = 1) {
   }
   if (name === 'play') {
     playPilot(game, 18);
+    for (let index = 0; index < 12 * 30 && game.screen === 'play'; index += 1) game.update(1 / 30);
     if (game.screen !== 'play') game.start('normal');
-    game.message = '+100 TRIAL BONUS  •  FORGED!';
+    const path = findBestPath(game.tray, 7);
+    if (path && path.length >= 4) game.setPath(path);
+    const trial = game.trials.find((item) => item.done);
+    const latest = game.history[0];
+    game.message = trial ? '+100 TRIAL BONUS  •  FORGED!' : latest ? `+${latest.points}  ${latest.word}  FORGED!` : 'THE FORGE IS HOT';
     game.messageKind = 'good';
     game.messageTime = 4;
     return { ready: true, scene: 'play' };
